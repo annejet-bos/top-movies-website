@@ -7,9 +7,10 @@ from flask_wtf import FlaskForm
 from wtforms import StringField, SubmitField, FloatField
 from wtforms.validators import DataRequired
 import requests
+import os
 
-API_TOKEN = "eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiJlZjdkMDEyYjRmYzhkN2UyOGExZDRmMTk2ZTc5Y2MyNiIsIm5iZiI6MTc1NDY0MjQ2MC4yNTIsInN1YiI6IjY4OTViODFjYTA0NDQwZGU4ZDI4YThjYyIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.BMvOTaLOfKlmvl9uVxroXwiVKiHeVtiK9P7l3zdAbwM"
-API_KEY = "ef7d012b4fc8d7e28a1d4f196e79cc26"
+API_TOKEN = os.environ.get('API_TOKEN')
+API_KEY = os.environ.get("API_KEY")
 
 API_URL = "https://api.themoviedb.org/3/search/movie"
 headers =  {
@@ -20,7 +21,7 @@ headers =  {
 
 
 app = Flask(__name__)
-app.config['SECRET_KEY'] = '8BYkEfBA6O6donzWlSihBXox7C0sKR6b'
+app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY')
 Bootstrap5(app)
 
 # CREATE DB
